@@ -85,7 +85,10 @@ int findLen(string s, int k) {
 
 int main ()  {
 
-    string s = "100000";
+    string s = "001001111111111111111111111111111111111";
+    // string temp = "1001111111111111111111111111111111111";
+    // cout << temp.length() << endl;
+    
     int k = 2;
 
     int ans = findLen(s, k);
