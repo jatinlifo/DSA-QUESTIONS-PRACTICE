@@ -37,6 +37,7 @@ class Solution {
 public:
     int firstMissingPositive(vector<int>& nums) {
         
+        // Approach 1 using set T.C O(n), S.C O(n)
         unordered_set<int> set(begin(nums), end(nums));
 
         int i = 1;
@@ -49,7 +50,22 @@ public:
             i++;
         }
 
-        return -1;
+        // Approach 2 using cricular sorting T.C O(n), S.C O(1)
+        int n = nums.size();
+
+        for (int i = 0; i < n; ++i) {
+
+            while (nums[i] > 0 && nums[i] <= n && nums[i] != nums[nums[i] - 1]) {
+                swap(nums[i], nums[nums[i] - 1]);
+            }
+        }
+
+        for (int i = 0; i < n; ++i) {
+
+            if (i+1 != nums[i]) return i + 1;
+        }
+
+        return n + 1;
     }
 };
 
